@@ -1,12 +1,13 @@
 .header {
+	position: relative;
+	z-index: 2;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
 	gap: 0 12px;
 	padding: 20px 20px 0;
-	background: var(--background);
 	color: var(--foreground);
-	transition: background-color 600ms ease, color 600ms ease;
+	transition: color 600ms ease;
 }
 
 .brand {
@@ -16,10 +17,11 @@
 	text-align: center;
 	color: inherit;
 	text-decoration: none;
+	transition: color 600ms ease;
 }
 
 .brand:focus-visible {
-	outline: 2px solid var(--header-link, #007db5);
+	outline: 2px solid var(--header-link, var(--brand-cyan));
 	outline-offset: 4px;
 }
 
@@ -76,6 +78,7 @@
 
 .control img {
 	flex: 0 0 24px;
+	transition: filter 600ms ease;
 }
 
 .control:hover {
@@ -83,12 +86,24 @@
 }
 
 .control:focus-visible {
-	outline: 2px solid #007db5;
+	outline: 2px solid var(--brand-cyan);
 	outline-offset: 4px;
 }
 
 .themeButton {
 	color: var(--foreground);
+}
+
+:global(html[data-theme="dark"]) .themeButton:focus-visible {
+	outline-color: var(--brand-yellow);
+}
+
+.header[data-menu-open="true"] .themeButton:focus-visible {
+	outline-color: var(--brand-yellow);
+}
+
+:global(html[data-theme="dark"]) .header[data-menu-open="true"] .themeButton:focus-visible {
+	outline-color: var(--brand-cyan);
 }
 
 .themeLabel > span {
@@ -97,7 +112,23 @@
 
 .menuButton {
 	min-width: 60px;
-	color: var(--header-link, #007db5);
+	color: var(--header-link, var(--brand-cyan));
+}
+
+.header[data-menu-open="true"] .themeButton {
+	color: var(--accent-monochrome-text);
+}
+
+.header[data-menu-open="true"] .themeButton img {
+	filter: invert(1);
+}
+
+.header[data-menu-open="true"] .menuButton {
+	color: var(--brand-yellow);
+}
+
+:global(html[data-theme="dark"]) .header[data-menu-open="true"] .menuButton {
+	color: var(--brand-cyan);
 }
 
 .menuIcon {
@@ -115,6 +146,16 @@
 
 .menuButton:focus-visible {
 	outline-color: currentColor;
+}
+
+@media (max-width: 767px) {
+	.header[data-menu-open="true"] .brand {
+		color: var(--accent-monochrome-text);
+	}
+
+	.header[data-menu-open="true"] .brand:focus-visible {
+		outline-color: currentColor;
+	}
 }
 
 @media (max-width: 359px) {
@@ -155,6 +196,7 @@
 
 	.brand {
 		grid-column: 1;
+		justify-self: start;
 		text-align: left;
 	}
 
@@ -190,7 +232,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.header,
-	.control {
+	.brand,
+	.control,
+	.control img {
 		transition: none;
 	}
 }

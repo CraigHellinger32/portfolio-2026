@@ -3,7 +3,7 @@
 	min-height: 0;
 	width: 100%;
 	overflow: hidden;
-	color: #fff;
+	color: var(--pure-white);
 	visibility: hidden;
 	transition: min-height 600ms cubic-bezier(0.22, 1, 0.36, 1),
 		height 600ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -18,14 +18,14 @@
 }
 
 .panel:not(.open) {
-	background-color: #fff;
+	background-color: var(--pure-white);
 }
 
 .cyan {
 	background-color: var(--brand-cyan);
 	--loader-first: var(--brand-magenta);
 	--loader-second: var(--brand-yellow);
-	--loader-third: #fff;
+	--loader-third: var(--pure-white);
 }
 
 .magenta {
@@ -35,7 +35,7 @@
 
 .yellow {
 	background-color: var(--brand-yellow);
-	color: #231f20;
+	color: var(--monochrome-dark);
 }
 
 .monochrome {
@@ -45,7 +45,7 @@
 }
 
 [data-theme="dark"] .monochrome {
-	--loader-third: #231f20;
+	--loader-third: var(--monochrome-dark);
 }
 
 .clip {
@@ -90,7 +90,7 @@
 }
 
 .loaderThird {
-	color: var(--loader-third, #231f20);
+	color: var(--loader-third, var(--monochrome-dark));
 }
 
 .loader rect {

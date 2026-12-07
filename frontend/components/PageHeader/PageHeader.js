@@ -1,14 +1,22 @@
-import { useState } from "react";
 import Link from "next/link";
 import useDarkMode from "../../hooks/useDarkMode";
 import DarkModeButton from "./DarkModeButton";
 import BurgerMenuButton from "./BurgerMenuButton";
 import styles from "./PageHeader.module.css";
 
-export default function PageHeader({ title, description, roleTitle }) {
+export default function PageHeader({
+	title,
+	description,
+	roleTitle,
+	open,
+	onMenuToggle,
+	headerRef,
+	menuButtonRef,
+	headingAs = "h1",
+}) {
 	const dark = useDarkMode();
-	const [menuOpen, setMenuOpen] = useState(false);
 	const homeHref = roleTitle ? `/?title=${encodeURIComponent(roleTitle)}` : "/";
+	const BrandTitle = headingAs;
 
 	function toggleTheme() {
 		document.documentElement.dataset.theme = dark ? "light" : "dark";
@@ -20,17 +28,22 @@ export default function PageHeader({ title, description, roleTitle }) {
 	}
 
 	return (
-		<header className={styles.header}>
+		<header ref={headerRef} className={styles.header} data-menu-open={open}>
+			<Link href={homeHref} className={styles.brand}>
+				<BrandTitle className={styles.title}>{title}</BrandTitle>
+				<p className={styles.description}>{roleTitle ?? description}</p>
+			</Link>
 			<div className={styles.themeControl}>
 				<DarkModeButton dark={dark} onToggle={toggleTheme} />
 			</div>
-			<Link href={homeHref} className={styles.brand}>
-				<h1 className={styles.title}>{title}</h1>
-				<p className={styles.description}>{roleTitle ?? description}</p>
-			</Link>
-			{/* <div className={styles.menuControl}>
-				<BurgerMenuButton open={menuOpen} onToggle={() => setMenuOpen(!menuOpen)} />
-			</div> */}
+			<div className={styles.menuControl}>
+				<BurgerMenuButton
+					open={open}
+					onToggle={onMenuToggle}
+					controls="site-menu"
+					buttonRef={menuButtonRef}
+				/>
+			</div>
 		</header>
 	);
 }

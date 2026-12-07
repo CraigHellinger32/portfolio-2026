@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import styles from "./PageFooter.module.css";
 
-const tileColors = ["#007db5", "#de0087", "#fff200", "var(--footer-monochrome, #fff)"];
+const tileColors = ["#007db5", "#de0087", "#fff200", "var(--footer-monochrome, var(--pure-white))"];
 const colorTiles = Array.from({ length: 40 }, (_, index) => ({
 	color: tileColors[Math.floor(index / 10)],
 	opacity: 1 - (index % 10) / 10,
@@ -62,11 +62,15 @@ function FooterLink({ href, icon, label, external = false }) {
 	);
 }
 
-export default function PageFooter({ email, linkedInUrl }) {
+export default function PageFooter({ email, linkedInUrl, variant }) {
 	const year = useSyncExternalStore(subscribeToYear, getCurrentYear, () => null);
+	const footerClassName = [
+		styles.footer,
+		variant === "menu" ? styles.menuVariant : "",
+	].filter(Boolean).join(" ");
 
 	return (
-		<footer className={styles.footer}>
+		<footer className={footerClassName}>
 			<p className={styles.copyright}>
 				© <time className={styles.year}>{year}</time> Craig Hellinger. All rights reserved
 			</p>

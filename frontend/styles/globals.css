@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #231f20;
-  --content-card-background: #fff;
-  --content-card-text: #231f20;
-  --content-card-keyline: #231f20;
+  --pure-white: #fff;
+  --monochrome-dark: #231f20;
+  --background: var(--pure-white);
+  --foreground: var(--monochrome-dark);
+  --content-card-background: var(--background);
+  --content-card-text: var(--foreground);
+  --content-card-keyline: var(--foreground);
   --content-card-border: #777;
-  --accent-monochrome-background: #231f20;
-  --accent-monochrome-text: #fff;
+  --accent-monochrome-background: var(--foreground);
+  --accent-monochrome-text: var(--background);
   --brand-cyan: #007db5;
   --brand-magenta: #de0087;
   --brand-yellow: #fff200;
@@ -23,15 +25,15 @@
 }
 
 :root[data-theme="dark"] {
-  --background: #231f20;
-  --foreground: #ffffff;
-  --header-link: #fff200;
-  --content-card-background: #231f20;
-  --content-card-text: #fff;
-  --content-card-keyline: #fff;
-  --content-card-border: #fff;
-  --accent-monochrome-background: #fff;
-  --accent-monochrome-text: #231f20;
+  --background: var(--monochrome-dark);
+  --foreground: var(--pure-white);
+  --header-link: var(--brand-yellow);
+  --content-card-background: var(--background);
+  --content-card-text: var(--foreground);
+  --content-card-keyline: var(--foreground);
+  --content-card-border: var(--foreground);
+  --accent-monochrome-background: var(--foreground);
+  --accent-monochrome-text: var(--background);
   color-scheme: dark;
 }
 

@@ -9,8 +9,8 @@
 	border: 0;
 	border-radius: 0;
 	padding: 48px 30px 30px;
-	background: #fff;
-	color: #231f20;
+	background: var(--pure-white);
+	color: var(--monochrome-dark);
 	color-scheme: light;
 	font-family: var(--font-kedebideri);
 }
@@ -99,7 +99,7 @@
 	place-items: center;
 	border: 0;
 	padding: 0;
-	background: #fff;
+	background: var(--pure-white);
 	cursor: pointer;
 }
 
@@ -122,8 +122,8 @@
 	border: 1px solid #777;
 	border-radius: 0;
 	padding: 12px;
-	background: #fff;
-	color: #231f20;
+	background: var(--pure-white);
+	color: var(--monochrome-dark);
 	font: inherit;
 	font-size: 18px;
 }
@@ -139,7 +139,7 @@
 	border-radius: 0;
 	padding: 14px 20px;
 	background: var(--brand-cyan);
-	color: #fff;
+	color: var(--pure-white);
 	font: inherit;
 	font-size: 18px;
 	cursor: pointer;

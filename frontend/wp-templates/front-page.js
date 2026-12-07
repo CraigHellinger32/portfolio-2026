@@ -3,8 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import ContentCard from "../components/ContentCard/ContentCard";
 import ContentPanel from "../components/ContentPanel/ContentPanel";
-import PageFooter from "../components/PageFooter/PageFooter";
-import PageHeader from "../components/PageHeader/PageHeader";
+import SiteLayout from "../components/SiteLayout/SiteLayout";
 import useMobilePanelScroll from "../hooks/useMobilePanelScroll";
 import { DEFAULT_JOB_TITLE, getJobTitleOverride } from "../lib/jobTitle.mjs";
 import styles from "../components/ContentCard/ContentCard.module.css";
@@ -331,9 +330,12 @@ export default function FrontPageTemplate(props) {
 	const skillNumberStart = clientNumberStart + clients.length;
 
 	return (
-		<>
-			<PageHeader title={title} description={description} roleTitle={roleTitle} />
-			<main className={styles.page}>
+		<SiteLayout
+			title={title}
+			description={description}
+			roleTitle={roleTitle}
+			mainClassName={styles.page}
+		>
 
 			<div
 				id="case-studies"
@@ -565,12 +567,7 @@ export default function FrontPageTemplate(props) {
 					target="_blank"
 				/>
 			</section>
-			</main>
-			<PageFooter 
-				email="mail@craighellinger.co.uk" 
-				linkedInUrl="https://www.linkedin.com/in/craig-hellinger/"
-			/>
-		</>
+		</SiteLayout>
 	);
 }
 

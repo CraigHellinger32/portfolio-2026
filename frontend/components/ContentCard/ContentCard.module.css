@@ -172,7 +172,7 @@
 }
 
 .card:focus-visible {
-	outline: 3px solid #007db5;
+	outline: 3px solid var(--brand-cyan);
 	outline-offset: 3px;
 	z-index: 1;
 }
@@ -334,23 +334,23 @@
 
 .card[data-hover-effect="true"]:hover .content,
 .card[data-hover-effect="true"]:focus-visible .content {
-	color: #fff;
-	text-shadow: 0 1px 4px #231f20;
+	color: var(--pure-white);
+	text-shadow: 0 1px 4px var(--monochrome-dark);
 }
 
 .card[data-hover-effect="true"]:hover .symbol,
 .card[data-hover-effect="true"]:focus-visible .symbol {
-	color: #231f20;
+	color: var(--monochrome-dark);
 	text-shadow:
-		-1px -1px 0 #fff,
-		0 -1px 0 #fff,
-		1px -1px 0 #fff,
-		-1px 0 0 #fff,
-		1px 0 0 #fff,
-		-1px 1px 0 #fff,
-		0 1px 0 #fff,
-		1px 1px 0 #fff,
-		0 0 4px #fff;
+		-1px -1px 0 var(--pure-white),
+		0 -1px 0 var(--pure-white),
+		1px -1px 0 var(--pure-white),
+		-1px 0 0 var(--pure-white),
+		1px 0 0 var(--pure-white),
+		-1px 1px 0 var(--pure-white),
+		0 1px 0 var(--pure-white),
+		1px 1px 0 var(--pure-white),
+		0 0 4px var(--pure-white);
 }
 
 .card[data-selected="true"] .image {
@@ -378,21 +378,21 @@
 }
 
 .card[data-selected="true"][data-accent="cyan"] {
-	--selected-edge: #007db5;
-	background: #007db5;
-	color: #fff;
+	--selected-edge: var(--brand-cyan);
+	background: var(--brand-cyan);
+	color: var(--pure-white);
 }
 
 .card[data-selected="true"][data-accent="magenta"] {
-	--selected-edge: #de0087;
-	background: #de0087;
-	color: #fff;
+	--selected-edge: var(--brand-magenta);
+	background: var(--brand-magenta);
+	color: var(--pure-white);
 }
 
 .card[data-selected="true"][data-accent="yellow"] {
-	--selected-edge: #fff200;
-	background: #fff200;
-	color: #231f20;
+	--selected-edge: var(--brand-yellow);
+	background: var(--brand-yellow);
+	color: var(--monochrome-dark);
 }
 
 .card[data-selected="true"][data-accent="monochrome"] {
