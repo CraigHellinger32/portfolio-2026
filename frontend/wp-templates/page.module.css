@@ -1,0 +1,75 @@
+.main {
+	box-sizing: border-box;
+	padding: 40px;
+}
+
+.page {
+	display: grid;
+	width: 100%;
+	max-width: 1024px;
+	gap: 30px;
+	margin-inline: auto;
+}
+
+.body {
+	min-width: 0;
+}
+
+.heading {
+	margin: 0 0 30px;
+	font-family: var(--font-share);
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 32px;
+	overflow-wrap: anywhere;
+}
+
+.content {
+	max-width: 800px;
+	font-family: var(--font-kedebideri);
+	font-size: 16px;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.content p {
+	margin: 0 0 20px;
+}
+
+.content p:last-child {
+	margin-bottom: 0;
+}
+
+.content a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.content :is(img, video) {
+	max-width: 100%;
+	height: auto;
+}
+
+.featuredImage {
+	display: block;
+	width: 175px;
+	max-width: 100%;
+	height: auto;
+}
+
+@media (min-width: 768px) {
+	.hasImage {
+		grid-template-columns: 175px minmax(0, 1fr);
+		column-gap: 50px;
+	}
+
+	.hasImage .body {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.hasImage .featuredImage {
+		grid-column: 1;
+		grid-row: 1;
+	}
+}

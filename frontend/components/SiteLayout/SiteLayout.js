@@ -106,7 +106,7 @@ export default function SiteLayout({
 	}, [menuOpen, mobileViewport]);
 
 	return (
-		<div ref={layoutRef} className={styles.layout} data-menu-open={menuOpen}>
+		<div ref={layoutRef} className={styles.layout} data-site-layout data-menu-open={menuOpen}>
 			<PageHeader
 				title={siteTitle}
 				description={siteDescription}
@@ -160,6 +160,7 @@ export default function SiteLayout({
 
 				<main
 					id="main-content"
+					data-site-main
 					className={`${styles.main} ${mainClassName}`.trim()}
 					aria-hidden={menuOpen || undefined}
 					inert={menuOpen}
@@ -170,6 +171,7 @@ export default function SiteLayout({
 
 			<div
 				className={styles.pageFooter}
+				data-site-footer
 				aria-hidden={mobileMenuOpen || undefined}
 				inert={mobileMenuOpen}
 			>

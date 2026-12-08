@@ -28,6 +28,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## WordPress Pages
+
+The shared page template displays the WordPress title, content, and optional
+featured image. The image appears to the left on desktop and below the text on
+mobile; pages without a featured image use the same text layout.
+Full-page navigation crossfades the main content while the header and footer
+remain stationary. Shallow panel navigation is unchanged, and reduced-motion
+preferences skip the transition.
+
 ## Image Delivery
 
 Case-study card photos use Next Image resizing and WebP output. Set
