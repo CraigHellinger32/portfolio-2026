@@ -7,7 +7,7 @@ import styles from "./SiteLayout.module.css";
 const menuLinks = [
 	{ label: "Home", href: "/" },
 	{ label: "About", href: "/about" },
-	{ label: "Case studies", href: "/#case-studies" },
+	{ label: "Case studies", href: "/case-studies/" },
 	{ label: "Storybook", href: "/storybook" },
 	{ label: "Contact", href: "mailto:mail@craighellinger.co.uk" },
 ];

@@ -3,8 +3,10 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import ContentCard from "../components/ContentCard/ContentCard";
 import ContentPanel from "../components/ContentPanel/ContentPanel";
+import CaseStudySection from "../components/CaseStudySection/CaseStudySection";
 import SiteLayout from "../components/SiteLayout/SiteLayout";
 import useMobilePanelScroll from "../hooks/useMobilePanelScroll";
+import { CASE_STUDY_FIELDS } from "../lib/caseStudyFields";
 import { DEFAULT_JOB_TITLE, getJobTitleOverride } from "../lib/jobTitle.mjs";
 import styles from "../components/ContentCard/ContentCard.module.css";
 
@@ -40,19 +42,14 @@ export default function FrontPageTemplate(props) {
 	const preparePanelScroll = useMobilePanelScroll();
 	const clientSectionRef = useRef(null);
 	const skillSectionRef = useRef(null);
-	const detailRequestRef = useRef(null);
 	const clientColumns = useCompactColumns(clientSectionRef);
 	const skillColumns = useCompactColumns(skillSectionRef);
-	const [lastIndex, setLastIndex] = useState(0);
 	const [lastClientIndex, setLastClientIndex] = useState(0);
 	const [lastSkillIndex, setLastSkillIndex] = useState(0);
-	const [detailData, setDetailData] = useState(null);
 	const [skillData, setSkillData] = useState(null);
 	const [clientData, setClientData] = useState(null);
-	const [detailLoading, setDetailLoading] = useState(false);
 	const [skillLoading, setSkillLoading] = useState(false);
 	const [clientLoading, setClientLoading] = useState(false);
-	const [detailError, setDetailError] = useState(null);
 	const [skillError, setSkillError] = useState(null);
 	const [clientError, setClientError] = useState(null);
 	
@@ -64,12 +61,6 @@ export default function FrontPageTemplate(props) {
 	const caseStudies = props.data.caseStudies.nodes;
 	const visibleCaseStudies = caseStudies.slice(0, 4);
 	const selectedPath = router.asPath.split(/[?#]/)[0].replace(/\/$/, "");
-	const selectedIndex = visibleCaseStudies.findIndex(
-		(entry) => entry.uri?.replace(/\/$/, "") === selectedPath
-	);
-	const panelOpen = selectedIndex !== -1;
-	const activeIndex = panelOpen ? selectedIndex : lastIndex;
-	const activeEntry = visibleCaseStudies[activeIndex];
 
 	function navigatePanel(path, panelId, focusHeading = false) {
 		const finishScroll = preparePanelScroll(panelId, focusHeading);
@@ -87,99 +78,6 @@ export default function FrontPageTemplate(props) {
 		});
 	}
 
-	function paginateCaseStudy(index) {
-		const target = visibleCaseStudies[index];
-		if (!target?.uri) return;
-
-		setLastIndex(index);
-		void navigatePanel(target.uri, "case-study-panel", true).then((useDesktopScroll) => {
-			if (!useDesktopScroll) return;
-			requestAnimationFrame(() => {
-				const heading = [
-					document.getElementById("case-study-panel-title"),
-					document.getElementById(`case-study-panel-row-${Math.floor(index / 2)}-title`),
-				].find((element) => element?.getClientRects().length && !element.closest("[inert]"));
-				heading?.focus({ preventScroll: true });
-				heading?.scrollIntoView({ block: "start" });
-			});
-		}).catch((error) => {
-			console.error("Could not navigate to the case study.", error);
-		});
-	}
-
-	const caseStudyPagination = {
-		previous: visibleCaseStudies[activeIndex - 1]?.uri ? () => paginateCaseStudy(activeIndex - 1) : undefined,
-		next: visibleCaseStudies[activeIndex + 1]?.uri ? () => paginateCaseStudy(activeIndex + 1) : undefined,
-	};
-	
-	// Helper function to fetch detail data
-	const fetchDetailData = () => {
-		if (!activeEntry) return;
-		detailRequestRef.current?.abort();
-		const request = new AbortController();
-		detailRequestRef.current = request;
-		
-		setDetailLoading(true);
-		setDetailError(null);
-		const query = JSON.stringify({
-			query: `query GetCaseStudyDetails($uri: ID!) {
-				caseStudy(id: $uri, idType: URI) {
-					id
-					title
-					content
-					caseStudies {
-						subtitle
-						startYear
-						endYear
-						pageSidebar
-					}
-				}
-			}`,
-			variables: { uri: activeEntry.uri }
-		});
-		
-		return fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_URL || "http://pf2026.local"}/graphql`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: query,
-			signal: request.signal,
-		})
-			.then(r => r.json())
-			.then(result => {
-				if (request.signal.aborted) return;
-				if (result.errors) {
-					setDetailError(new Error(result.errors[0].message));
-					setDetailData(null);
-				} else {
-					const data = result.data;
-					setDetailData(data);
-				}
-				setDetailLoading(false);
-			})
-			.catch(err => {
-				if (request.signal.aborted) return;
-				setDetailError(err);
-				setDetailData(null);
-				setDetailLoading(false);
-			});
-	};
-	
-	const refetch = () => fetchDetailData();
-	
-	// Fetch case study details when panel opens
-	useEffect(() => {
-		if (!panelOpen || !activeEntry) {
-			setDetailData(null);
-			setDetailLoading(false);
-			setDetailError(null);
-			return;
-		}
-		
-		fetchDetailData();
-		return () => detailRequestRef.current?.abort();
-	}, [panelOpen, activeEntry]);
-	const detailEntry = detailData?.caseStudy?.id === activeEntry?.id ? detailData.caseStudy : null;
-	const panelEntry = detailEntry || activeEntry;
 	const clients = props.data.clients.nodes.filter(
 		(client) => client.clients?.hideOnFrontPage !== true
 	);
@@ -337,82 +235,7 @@ export default function FrontPageTemplate(props) {
 			mainClassName={styles.page}
 		>
 
-			<div
-				id="case-studies"
-				className={styles.caseStudySection}
-				style={{
-					"--case-study-columns": String(Math.max(visibleCaseStudies.length, 1)),
-				}}
-			>
-			<section className={styles.section}>
-				<h2 className={styles.sectionTitle}>Case studies</h2>
-				<ul
-					className={styles.caseStudyGrid}
-					role="list"
-				>
-					{visibleCaseStudies.map((entry, index) => (
-						<li
-							key={entry.id}
-							className={styles.caseStudyItem}
-							style={{
-								"--mobile-column": index % 2 + 2,
-								"--mobile-row": Math.floor(index / 2) * 2 + 2,
-								"--desktop-column": index + 2,
-							}}
-						>
-							<ContentCard
-								entry={entry}
-								number={index + 1}
-								symbol={entry.caseStudies?.chemicalSymbol}
-								accent={cmykAccents[index % cmykAccents.length]}
-								selected={panelOpen && activeIndex === index}
-								panelId={`case-study-panel case-study-panel-row-${Math.floor(index / 2)}`}
-								onClick={() => {
-									setLastIndex(index);
-									const path = panelOpen && activeIndex === index ? "/" : entry.uri;
-									void navigatePanel(path, path !== "/" ? "case-study-panel" : null);
-								}}
-							/>
-						</li>
-					))}
-				</ul>
-			<div className={styles.caseStudyPanelSlot}>
-			<ContentPanel
-				id="case-study-panel"
-				entry={panelEntry}
-				accent={cmykAccents[activeIndex % cmykAccents.length]}
-				open={panelOpen}
-				loading={detailLoading && !detailEntry}
-				error={detailError}
-				onRetry={() => void refetch().catch(() => {})}
-				pagination={caseStudyPagination}
-			/>
-			</div>
-			{[0, 1].map((row) => {
-				const rowActive = Math.floor(activeIndex / 2) === row;
-				const entryIndex = rowActive ? activeIndex : row * 2;
-				return (
-					<div
-						key={row}
-						className={styles.mobileCaseStudyPanelSlot}
-						style={{ gridRow: row * 2 + 3 }}
-					>
-						<ContentPanel
-							id={`case-study-panel-row-${row}`}
-							entry={rowActive ? panelEntry : visibleCaseStudies[entryIndex]}
-							accent={cmykAccents[entryIndex % cmykAccents.length]}
-							open={panelOpen && rowActive}
-							retainWhenClosed
-							loading={detailLoading && !detailEntry}
-							error={detailError}
-							onRetry={() => void refetch().catch(() => {})}
-							pagination={caseStudyPagination}
-						/>
-					</div>
-				);
-			})}
-			</section>
-			</div>
+			<CaseStudySection entries={visibleCaseStudies} />
 
 			<div id="clients" className={styles.clientSection}>
 			<section
@@ -579,40 +402,7 @@ FrontPageTemplate.query = gql`
 		}
 		caseStudies(first: 4) {
 			nodes {
-				id
-				title
-				uri
-				caseStudies {
-					subtitle
-					chemicalSymbol: chemicalsymbol
-					client {
-						nodes {
-							... on Client {
-								title
-								clientBranding {
-									logoSize
-									lightLogo {
-										node {
-											sourceUrl
-											altText
-										}
-									}
-								}
-								featuredImage {
-									node {
-										sourceUrl
-										altText
-									}
-								}
-							}
-						}
-					}
-				}
-				featuredImage {
-					node {
-						sourceUrl
-					}
-				}
+				...CaseStudyCardFields
 			}
 		}
 		clients(first: 20) {
@@ -654,4 +444,5 @@ FrontPageTemplate.query = gql`
 			}
 		}
 	}
+	${CASE_STUDY_FIELDS}
 `;

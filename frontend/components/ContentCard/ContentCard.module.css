@@ -59,6 +59,10 @@
 	display: none;
 }
 
+.archiveDesktopPanelSlot {
+	display: none;
+}
+
 .mobileCaseStudyPanelSlot {
 	grid-column: 1 / -1;
 	min-width: 0;
@@ -542,6 +546,17 @@
 		grid-column: var(--desktop-column);
 		grid-row: 2;
 		box-shadow: 0 0 0 1px var(--content-card-keyline);
+	}
+
+	.caseStudySection[data-archive] .caseStudyItem {
+		grid-row: var(--desktop-row);
+	}
+
+	.archiveDesktopPanelSlot {
+		display: block;
+		grid-column: 1 / -1;
+		min-width: 0;
+		margin-top: 1px;
 	}
 
 	.caseStudyPanelSlot {
